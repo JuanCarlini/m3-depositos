@@ -1,12 +1,13 @@
 /*
   M3 Depósitos, landing.
-  Secciones: hero (fachada) · #complejo historia de fotos (oficinas, acceso, calle interna) ·
-  #unidades tabla de superficies · #servicios infraestructura sobre Verde Bosque con el cartel D 01 ·
+  Secciones: hero (fachada) · #complejo historia de fotos (frente, terraza, calle interna, nave) ·
+  #unidades superficies y plantas de las naves · #servicios infraestructura sobre Verde Bosque con el cartel D 01 ·
   #contacto ubicación + formulario · footer (cierre + links).
 */
 import { ContactForm } from "@/components/ContactForm";
 import { Isologotipo } from "@/components/Logo";
-import { Cartel, UnitPlan } from "@/components/UnitPlan";
+import { Cartel } from "@/components/Cartel";
+import { Plantas } from "@/components/Plantas";
 import { Croquis } from "@/components/Croquis";
 import { marca, precio, resumen, servicios, unidades } from "@/content/proyecto";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -27,10 +28,6 @@ function Flecha() {
 
 export default function Home() {
   const wa = whatsappUrl();
-  const escala = {
-    frente: Math.max(...unidades.map((u) => u.plano.frente)),
-    fondo: Math.max(...unidades.map((u) => u.plano.fondo)),
-  };
   return (
     <>
       <header className="nav">
@@ -58,18 +55,22 @@ export default function Home() {
 
       <main id="top">
         {/* Hero: el render ocupa toda la pantalla; el título va sobre el cielo y la bajada con
-            los botones en un panel Verde Bosque translúcido para que se lea sobre el edificio. */}
+            los botones al pie, cada uno sobre un difuminado oscuro para que se lean. */}
         <section className="hero hero--full" aria-labelledby="hero-h">
-          <img
-            className="hero__bg"
-            src="/img/fachada.jpg"
-            alt="Fachada de M3 Depósitos sobre la avenida: planta baja vidriada con locales y vehículos, oficinas arriba, terraza verde y el nombre en letras blancas sobre el techo"
-            width={2000}
-            height={1738}
-            fetchPriority="high"
-            data-source="client"
-            data-subject="la fachada del complejo"
-          />
+          {/* En el teléfono va el render vertical, de frente al ingreso. */}
+          <picture>
+            <source media="(max-width: 639px)" srcSet="/img/fachada-telefono.jpg" width={1200} height={1603} />
+            <img
+              className="hero__bg"
+              src="/img/fachada.jpg"
+              alt="Fachada de M3 Depósitos sobre la avenida al atardecer: planta baja vidriada con locales y vehículos, oficinas arriba, terraza verde y el nombre en letras blancas"
+              width={2400}
+              height={2400}
+              fetchPriority="high"
+              data-source="client"
+              data-subject="la fachada del complejo"
+            />
+          </picture>
           <div className="wrap">
             <div className="hero-text hero__in">
               <h1 id="hero-h">Naves, oficinas y locales comerciales en Fisherton, Rosario</h1>
@@ -96,30 +97,36 @@ export default function Home() {
             <ol className="mo-ph__list">
               <li className="mo-ph__ch">
                 <figure className="mo-ph__pic">
-                  <img style={{ objectPosition: "50% 75%" }} src="/img/ingreso-oficinas.jpg" alt="Frente vidriado de M3 Depósitos en perspectiva, con el nombre sobre la terraza verde, plantas y vereda de adoquines" width={1290} height={860} loading="lazy" data-source="client" data-subject="las oficinas del frente" />
+                  <img style={{ objectPosition: "50% 45%" }} src="/img/frente.jpg" alt="Frente vidriado de M3 Depósitos en perspectiva al atardecer, con el nombre sobre la terraza verde, canteros y vereda de adoquines" width={1800} height={2404} loading="lazy" data-source="client" data-subject="el frente del complejo" />
                 </figure>
-                <h3>Oficinas con terraza verde</h3>
-                <p>Módulos de hasta 50 m² en la planta alta, con áreas comunes, servicios y una terraza verde accesible.</p>
+                <h3>Locales y oficinas al frente</h3>
+                <p>Locales con office, sanitarios y doble altura en la planta baja, y módulos de oficinas de hasta 50 m² arriba.</p>
               </li>
               <li className="mo-ph__ch">
                 <figure className="mo-ph__pic">
-                  <img style={{ objectPosition: "50% 60%" }} src="/img/acceso.jpg" alt="Ingreso de vehículos bajo el edificio de oficinas, con barrera, garita y locales vidriados a cada lado" width={1720} height={1147} loading="lazy" data-source="client" data-subject="el acceso al predio" />
+                  <img style={{ objectPosition: "50% 65%" }} src="/img/terraza.jpg" alt="Terraza del edificio al atardecer, con una mesa, dos sillas y un cantero de flores y pastos junto a la baranda" width={1800} height={2404} loading="lazy" data-source="client" data-subject="la terraza verde" />
                 </figure>
-                <h3>Locales y acceso sobre el frente</h3>
-                <p>Locales con office, sanitarios y doble altura a los lados del ingreso que lleva a la calle interna.</p>
+                <h3>Terraza verde</h3>
+                <p>Una terraza verde accesible sobre las oficinas, que se suma a las áreas comunes y los servicios.</p>
               </li>
               <li className="mo-ph__ch">
                 <figure className="mo-ph__pic">
-                  <img src="/img/calle-interna.jpg" alt="Calle interna de hormigón entre dos filas de naves con portones numerados y un camión estacionado" width={1720} height={1147} loading="lazy" data-source="client" data-subject="la calle interna y las naves" />
+                  <img style={{ objectPosition: "50% 56%" }} src="/img/calle-interna.jpg" alt="Calle interna entre dos filas de naves con portones verdes numerados, un camión estacionado y el edificio del frente al fondo" width={1800} height={2404} loading="lazy" data-source="client" data-subject="la calle interna y las naves" />
                 </figure>
-                <h3>Naves sobre la calle interna</h3>
-                <p>15 naves con portón numerado, piso de hormigón llaneado para alto tránsito y cerramientos con panel <span translate="no">Cover</span>.</p>
+                <h3>Calle interna</h3>
+                <p>El ingreso del frente lleva a la calle interna, con las 15 naves a los lados y cada portón numerado.</p>
+              </li>
+              <li className="mo-ph__ch">
+                <figure className="mo-ph__pic">
+                  <img style={{ objectPosition: "50% 68%" }} src="/img/nave.jpg" alt="Interior de una nave con estructura metálica verde, piso de hormigón, estanterías, pallets y una plataforma elevadora" width={1800} height={2404} loading="lazy" data-source="client" data-subject="el interior de una nave" />
+                </figure>
+                <h3>El interior de la nave</h3>
+                <p>Piso de hormigón llaneado para alto tránsito y cerramientos con panel <span translate="no">Cover</span>.</p>
               </li>
             </ol>
           </div>
         </section>
 
-        {/* Escala común de las plantas: la de la unidad más grande. */}
         <section className="section" id="unidades" aria-labelledby="unidades-h">
           <div className="wrap">
             <div className="section-head">
@@ -128,22 +135,13 @@ export default function Home() {
             </div>
             <ul className="rows rows--spec unidades">
               {unidades.map((u) => (
-                <li key={u.id} id={u.id}>
-                  <figure className="unidades__plan" {...(u.plano.ph ? { "data-assumed": "" } : {})}>
-                    <UnitPlan
-                      frente={u.plano.frente}
-                      fondo={u.plano.fondo}
-                      porton={u.plano.porton}
-                      escala={escala}
-                      label={`Planta esquemática de ${u.nombre.toLowerCase()}: ${u.plano.frente} m de frente por ${u.plano.fondo} m de fondo`}
-                    />
-                    <figcaption className="unidades__m2">
-                      <span className="unidades__tipo">Tipo {u.codigo}</span>
-                      {u.superficie}
-                    </figcaption>
+                <li key={u.id} id={u.id} className={u.plantas ? "unidades__con-plantas" : undefined}>
+                  <figure className="unidades__fig">
+                    <img className={u.imagen.lamina ? "unidades__lamina" : undefined} src={u.imagen.src} alt={u.imagen.alt} width={u.imagen.ancho} height={u.imagen.alto} loading="lazy" data-source="client" data-subject={u.nombre.toLowerCase()} />
                   </figure>
                   <div className="unidades__body">
                     <h3>{u.nombre}</h3>
+                    <p className="unidades__m2">{u.superficie}</p>
                     <p>{u.descripcion}</p>
                     <a className="link unidades__cta" href="#contacto" data-unidad={u.nombre}>
                       Pedir planos de {u.nombre.toLowerCase()}
@@ -152,6 +150,7 @@ export default function Home() {
                   <dl className="unidades__data">
                     <div><dt>Características</dt><dd>{u.detalle}</dd></div>
                   </dl>
+                  {u.plantas && <Plantas plantas={u.plantas} />}
                 </li>
               ))}
             </ul>

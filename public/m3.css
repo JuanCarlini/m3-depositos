@@ -106,16 +106,20 @@ header.nav svg.logo { color: var(--p-inv-accent); }
 
 /* ---------------------------------------------------------------- hero */
 /* El render cubre toda la primera pantalla; el título va arriba, sobre el cielo, y la bajada con
-   los botones al pie, sobre un difuminado oscuro que sube desde abajo. */
+   los botones al pie, cada uno sobre un difuminado oscuro. */
 .hero { position: relative; isolation: isolate; }
 .hero--full { overflow: hidden; --ly-h1: clamp(28px, 3.4vw + 11px, 60px); }   /* 60 px desktop, 28 px teléfono */
 .hero--full .hero__bg {
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 28%;
+  object-fit: cover; object-position: 50% 46%;
 }
 .hero--full::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(to top,
+  background: linear-gradient(to bottom,
+    color-mix(in oklab, var(--p-ink) 60%, transparent) 0%,
+    color-mix(in oklab, var(--p-ink) 42%, transparent) 24%,
+    color-mix(in oklab, var(--p-ink) 0%, transparent) 42%),
+  linear-gradient(to top,
     color-mix(in oklab, var(--p-ink) 85%, transparent) 0%,
     color-mix(in oklab, var(--p-ink) 62%, transparent) 30%,
     color-mix(in oklab, var(--p-ink) 0%, transparent) 58%);
@@ -124,7 +128,7 @@ header.nav svg.logo { color: var(--p-inv-accent); }
 .hero > .wrap > .hero-text, .hero__in { height: 100%; }
 .hero__in { display: flex; flex-direction: column; }
 .hero h1 {
-  max-width: 15em; margin: 0; color: var(--p-accent);
+  max-width: 15em; margin: 0; color: var(--p-inv-ink);
   font-size: var(--ly-h1); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance;
 }
 .hero__panel {
@@ -141,7 +145,8 @@ header.nav svg.logo { color: var(--p-inv-accent); }
 .hero__panel .btn--secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .hero__panel .btn--secondary:hover { background: color-mix(in oklab, var(--p-inv-ink) 12%, transparent); }
 @media (max-width: 639px) {
-  .hero--full .hero__bg { object-position: 62% 38%; }
+  .hero--full .hero__bg { object-position: 50% 50%; }
+  .hero--full .hero__in { gap: var(--s-4); }   /* acá el título va abajo, pegado al panel */
   .hero__panel .hero__lead { font-size: var(--t-body); }
 }
 
@@ -158,39 +163,47 @@ header.nav svg.logo { color: var(--p-inv-accent); }
   [data-moment="photo-chapters"].is-live .mo-ph__panel { left: var(--s-3); right: var(--s-3); width: auto; }
 }
 
-/* ---------------------------------------------------------------- unidades: planta + texto + datos */
-.rows.unidades > li { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--s-5); align-items: stretch; padding-block: var(--s-3); }
-.rows.unidades > li > * { grid-row: 1; }
-.rows.unidades > li > .unidades__plan { grid-column: 1; }
-.rows.unidades > li > .unidades__body { grid-column: 2; }
-.rows.unidades > li > .unidades__data { grid-column: 3; }
+/* ---------------------------------------------------------------- unidades: imagen + texto + datos */
+.rows.unidades > li { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: var(--s-5); align-items: start; padding-block: var(--s-5); }
+.unidades__fig { margin: 0; }
+.unidades__fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 75%; }
+/* La axonometría ya viene sobre el fondo Hueso: se ve entera, sin recorte. */
+.unidades__fig .unidades__lamina { aspect-ratio: auto; object-fit: contain; }
 .unidades__body h3 { font: 500 var(--t-card)/1.2 var(--font-display); text-transform: uppercase; margin: 0 0 var(--s-2); hyphens: none; }
 .unidades__body p { margin: 0; max-width: 46ch; }
+.unidades__body .unidades__m2 { margin-bottom: var(--s-3); font: 400 24px/1.15 var(--font-display); color: var(--accent); }
 .unidades__cta { margin-top: var(--s-3); }
-.unidades__plan { margin: 0; display: grid; align-content: start; gap: var(--s-2); }
-.unidades__m2 { font: 400 24px/1.15 var(--font-display); color: var(--accent); }
-.unidades__tipo { display: block; font: 500 var(--t-label)/1.3 var(--font-text); color: var(--muted); }
 .unidades__data { display: grid; align-content: start; gap: var(--s-3); margin: 0; }
 .unidades__data dt { font: 500 var(--t-label)/1.3 var(--font-text); color: var(--muted); }
 .unidades__data dd { margin: 0; font: 500 var(--t-body)/1.45 var(--font-text); }
-.plan { display: block; width: 100%; height: auto; max-height: 150px; }
-.plan__wall { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: square; }
-.plan__gate { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
-.plan__dim { font: 400 22px var(--font-display); fill: var(--ink); }
+/* Naves: la axonometría grande con el texto al lado, y las plantas abajo a todo el ancho. */
+.rows.unidades > .unidades__con-plantas { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr auto; }
+.unidades__con-plantas > .unidades__fig { grid-row: 1 / span 2; }
+.unidades__con-plantas > :is(.unidades__body, .unidades__data) { grid-column: 2; }
+.unidades__con-plantas > .plantas { grid-column: 1 / -1; }
+.plantas__titulo { margin: 0 0 var(--s-4); font: 500 var(--t-label)/1.3 var(--font-text); color: var(--muted); }
+.plantas__lista { display: flex; align-items: flex-end; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+.plantas__lista > li { flex: var(--w) 1 0; min-width: 0; }
+.plantas figure { margin: 0; }
+.plantas img { display: block; width: 100%; height: auto; }
+.plantas figcaption { display: grid; align-content: start; gap: var(--s-1); min-height: 72px; margin-top: var(--s-3); }
+.plantas__m2 { font: 400 18px/1.2 var(--font-display); color: var(--accent); white-space: nowrap; }
+.plantas__medidas { font: 400 var(--t-small)/1.4 var(--font-text); color: var(--muted); }
+/* En tablet y teléfono las dos chicas van juntas y las grandes a todo el ancho, siempre a escala. */
 @media (max-width: 1023px) {
-  .rows.unidades > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .rows.unidades > li > .unidades__plan { grid-row: 1 / span 2; }
-  .rows.unidades > li > .unidades__body { grid-column: 2; grid-row: 1; }
-  .rows.unidades > li > .unidades__data { grid-column: 2; grid-row: 2; }
+  .rows.unidades > li:not(.unidades__con-plantas) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rows.unidades > li:not(.unidades__con-plantas) > .unidades__fig { grid-row: 1 / span 2; }
+  .rows.unidades > li:not(.unidades__con-plantas) > .unidades__data { grid-column: 2; }
+  .plantas__lista { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) 0; }
+  .plantas__lista > li { grid-column: 1 / -1; }
+  .plantas__lista > li:nth-child(-n + 2) { grid-column: auto; }
+  .plantas__lista img { width: calc(var(--w) / 1801 * 100%); }
+  .plantas__lista > li:nth-child(-n + 2) img { width: calc(var(--w) / 1801 * 200%); }
+  .plantas figcaption { min-height: 0; }
 }
-/* En el teléfono cada unidad va en columna: planta y superficie arriba (una al lado de la otra),
-   después el texto y las características. */
 @media (max-width: 639px) {
-  .rows.unidades > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-  .rows.unidades > li > .unidades__plan { grid-column: 1; grid-row: 1; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: var(--s-4); }
-  .rows.unidades > li > .unidades__body { grid-column: 1; grid-row: 2; }
-  .rows.unidades > li > .unidades__data { grid-column: 1; grid-row: 3; }
-  .unidades__m2 { font-size: 20px; }
+  .rows.unidades > li, .rows.unidades > li:not(.unidades__con-plantas), .rows.unidades > .unidades__con-plantas { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--s-4); }
+  .rows.unidades > li > *, .rows.unidades > li:not(.unidades__con-plantas) > :is(.unidades__fig, .unidades__data) { grid-column: 1; grid-row: auto; }
 }
 
 /* ---------------------------------------------------------------- infraestructura (banda Bosque) */
