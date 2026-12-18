@@ -105,28 +105,28 @@ header.nav svg.logo { color: var(--p-inv-accent); }
 @media (max-width: 639px) { .nav .nav__logo svg.logo { height: 28px; } }   /* ≈ 134 px, arriba del mínimo de 105 */
 
 /* ---------------------------------------------------------------- hero */
-/* El render cubre toda la primera pantalla; el título va arriba, sobre el cielo, y la bajada con
-   los botones al pie, cada uno sobre un difuminado oscuro. */
+/* El render cubre toda la primera pantalla. Al pie, sobre un difuminado oscuro, dos columnas: el
+   título a la izquierda y la bajada con los botones a la derecha. En tablet y teléfono, apilados. */
 .hero { position: relative; isolation: isolate; }
-.hero--full { overflow: hidden; --ly-h1: clamp(28px, 3.4vw + 11px, 60px); }   /* 60 px desktop, 28 px teléfono */
+.hero--full { overflow: hidden; --ly-h1: clamp(28px, 2.4vw + 18px, 52px); }   /* 52 px desktop, 28 px teléfono */
 .hero--full .hero__bg {
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 46%;
+  object-fit: cover; object-position: 50% 50%;
 }
 .hero--full::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(to bottom,
-    color-mix(in oklab, var(--p-ink) 60%, transparent) 0%,
-    color-mix(in oklab, var(--p-ink) 42%, transparent) 24%,
-    color-mix(in oklab, var(--p-ink) 0%, transparent) 42%),
-  linear-gradient(to top,
+  background: linear-gradient(to top,
     color-mix(in oklab, var(--p-ink) 85%, transparent) 0%,
-    color-mix(in oklab, var(--p-ink) 62%, transparent) 30%,
-    color-mix(in oklab, var(--p-ink) 0%, transparent) 58%);
+    color-mix(in oklab, var(--p-ink) 70%, transparent) 32%,
+    color-mix(in oklab, var(--p-ink) 0%, transparent) 64%);
 }
 .hero--full > .wrap { position: relative; height: 100%; }
 .hero > .wrap > .hero-text, .hero__in { height: 100%; }
-.hero__in { display: flex; flex-direction: column; }
+.hero__in { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-5); }
+@media (min-width: 1200px) {
+  .hero__in { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s-7); }
+  .hero__panel { flex: 0 0 440px; }
+}
 .hero h1 {
   max-width: 15em; margin: 0; color: var(--p-inv-ink);
   font-size: var(--ly-h1); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance;
@@ -135,7 +135,7 @@ header.nav svg.logo { color: var(--p-inv-accent); }
   --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
   --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
   --bg: transparent; --line-strong: color-mix(in oklab, var(--p-inv-ink) 45%, transparent);
-  margin-top: auto; max-width: 480px; color: var(--ink);
+  max-width: 480px; color: var(--ink);
 }
 .hero__panel .hero__lead {
   margin: 0 0 var(--s-4); max-width: none; color: var(--ink);
@@ -145,12 +145,15 @@ header.nav svg.logo { color: var(--p-inv-accent); }
 .hero__panel .btn--secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .hero__panel .btn--secondary:hover { background: color-mix(in oklab, var(--p-inv-ink) 12%, transparent); }
 @media (max-width: 639px) {
-  .hero--full .hero__bg { object-position: 50% 50%; }
-  .hero--full .hero__in { gap: var(--s-4); }   /* acá el título va abajo, pegado al panel */
+  .hero__in { gap: var(--s-4); }
   .hero__panel .hero__lead { font-size: var(--t-body); }
 }
 
 /* ---------------------------------------------------------------- historia de fotos */
+/* El título entra en una línea en desktop y en dos en pantallas más chicas. */
+[data-moment="photo-chapters"] .mo-ph__head { max-width: none; }
+[data-moment="photo-chapters"] .mo-ph__head h2 { max-width: none; text-wrap: balance; }
+[data-moment="photo-chapters"] .mo-ph__head p { max-width: 46ch; }
 /* El texto en una placa Bosque abajo a la derecha, como un cartel; sin contador. */
 [data-moment="photo-chapters"].is-live .mo-ph__panel {
   left: auto; right: var(--s-5); width: min(400px, calc(100% - 2 * var(--s-5)));
@@ -171,7 +174,7 @@ header.nav svg.logo { color: var(--p-inv-accent); }
 .unidades__fig .unidades__lamina { aspect-ratio: auto; object-fit: contain; }
 .unidades__body h3 { font: 500 var(--t-card)/1.2 var(--font-display); text-transform: uppercase; margin: 0 0 var(--s-2); hyphens: none; }
 .unidades__body p { margin: 0; max-width: 46ch; }
-.unidades__body .unidades__m2 { margin-bottom: var(--s-3); font: 400 24px/1.15 var(--font-display); color: var(--accent); }
+.unidades__body .unidades__m2 { margin-bottom: var(--s-4); font: 400 clamp(28px, 2.6vw, 36px)/1.1 var(--font-display); color: var(--accent); }
 .unidades__cta { margin-top: var(--s-3); }
 .unidades__data { display: grid; align-content: start; gap: var(--s-3); margin: 0; }
 .unidades__data dt { font: 500 var(--t-label)/1.3 var(--font-text); color: var(--muted); }
@@ -297,5 +300,7 @@ main > section#servicios { min-height: 0; }
 }
 
 /* ---------------------------------------------------------------- footer */
+/* El título del cierre, en una línea en desktop. */
+.closing__cta .section-head, .closing__cta h2 { max-width: none; }
 .footer__copy a { margin-left: var(--s-3); }
 @media (max-width: 639px) { .footer__col a { display: inline-flex; align-items: center; min-height: 44px; } }

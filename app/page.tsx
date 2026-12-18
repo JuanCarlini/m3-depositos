@@ -54,8 +54,8 @@ export default function Home() {
       </header>
 
       <main id="top">
-        {/* Hero: el render ocupa toda la pantalla; el título va sobre el cielo y la bajada con
-            los botones al pie, cada uno sobre un difuminado oscuro para que se lean. */}
+        {/* Hero: el render ocupa toda la pantalla; el título y la bajada con los botones van al
+            pie, en dos columnas, sobre un difuminado oscuro para que se lean. */}
         <section className="hero hero--full" aria-labelledby="hero-h">
           {/* En el teléfono va el render vertical, de frente al ingreso. */}
           <picture>
