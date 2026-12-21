@@ -8,13 +8,14 @@ import { ContactForm } from "@/components/ContactForm";
 import { Isologotipo } from "@/components/Logo";
 import { Cartel } from "@/components/Cartel";
 import { Plantas } from "@/components/Plantas";
-import { Croquis } from "@/components/Croquis";
 import { marca, precio, resumen, servicios, unidades } from "@/content/proyecto";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const ACCION = "Pedir disponibilidad";
 const { calle, barrio, ciudad } = marca.ubicacion;
-const mapa = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${calle}, ${barrio}, ${ciudad}`)}`;
+const lugar = encodeURIComponent(`${calle}, ${barrio}, ${ciudad}, Santa Fe, Argentina`);
+const mapa = `https://www.google.com/maps/search/?api=1&query=${lugar}`;
+const mapaEmbebido = `https://www.google.com/maps?q=${lugar}&z=15&hl=es&output=embed`;
 
 function Flecha() {
   return (
@@ -192,8 +193,15 @@ export default function Home() {
                   <br />
                   {barrio}, {ciudad}
                 </address>
-                <p><a className="link" href={mapa} target="_blank" rel="noopener">Ver la zona</a></p>
-                <Croquis calleA="Wilde" calleB="Mendoza" />
+                <p><a className="link" href={mapa} target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+                <iframe
+                  className="mapa"
+                  src={mapaEmbebido}
+                  title={`Mapa de Google: ${calle}, ${barrio}, ${ciudad}`}
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
                 </div>
               </div>
               <div className="span-6 start-7 consulta__formcol">
@@ -231,7 +239,7 @@ export default function Home() {
                 <h3>Contacto</h3>
                 <ul>
                   <li><a href="#contacto">Consulta</a></li>
-                  <li><a href={mapa} target="_blank" rel="noopener">Ver la zona</a></li>
+                  <li><a href={mapa} target="_blank" rel="noopener">Abrir en Google Maps</a></li>
                 </ul>
               </div>
             </div>

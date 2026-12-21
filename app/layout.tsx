@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { preload } from "react-dom";
 import { KitScripts } from "@/components/KitScripts";
+import { Metricas } from "@/components/Metricas";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body suppressHydrationWarning>
         {children}
         <KitScripts />
+        <Metricas />
       </body>
     </html>
   );

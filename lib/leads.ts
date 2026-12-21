@@ -16,6 +16,26 @@ const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 export const leadsConfigurado = Boolean(URL && KEY);
 
+/*
+  De dónde llegó la visita: "instagram/social/lanzamiento" (utm_source/medium/campaign) o "landing".
+  Se recuerda durante la sesión por si pasa por Privacidad antes de consultar.
+  La columna `origen` admite 40 caracteres.
+*/
+export function origenVisita(): string {
+  const params = new URLSearchParams(location.search);
+  const origen = ["utm_source", "utm_medium", "utm_campaign"]
+    .map((k) => (params.get(k) ?? "").toLowerCase().replace(/[^a-z0-9._-]+/g, "-"))
+    .filter(Boolean)
+    .join("/")
+    .slice(0, 40);
+  try {
+    if (origen) sessionStorage.setItem("origen", origen);
+    return origen || sessionStorage.getItem("origen") || "landing";
+  } catch {
+    return origen || "landing"; // navegador con el almacenamiento bloqueado
+  }
+}
+
 export async function enviarLead(lead: Lead): Promise<void> {
   if (!leadsConfigurado) throw new Error("Supabase sin configurar");
   const res = await fetch(`${URL}/rest/v1/leads`, {
@@ -29,7 +49,7 @@ export async function enviarLead(lead: Lead): Promise<void> {
     },
     body: JSON.stringify({
       ...lead,
-      origen: "landing",
+      origen: origenVisita(),
       user_agent: navigator.userAgent.slice(0, 300),
     }),
   });

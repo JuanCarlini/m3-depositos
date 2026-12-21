@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type FormEvent } from "react";
-import { enviarLead, type Lead } from "@/lib/leads";
+import { enviarLead, origenVisita, type Lead } from "@/lib/leads";
+import { medir } from "@/lib/metricas";
 
 /*
   Formulario de consulta. system.js valida en el submit:
@@ -18,6 +19,7 @@ export function ContactForm({ boton, whatsapp }: { boton: string; whatsapp: stri
 
   // "Pedir planos de naves" (en Unidades) deja escrito el tipo de unidad en el formulario.
   useEffect(() => {
+    origenVisita(); // guarda los UTM al entrar
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-unidad]");
       const campo = formRef.current?.elements.namedItem("mensaje") as HTMLTextAreaElement | null;
@@ -56,9 +58,11 @@ export function ContactForm({ boton, whatsapp }: { boton: string; whatsapp: stri
       clearTimeout(espera);
       form.reset();
       say(ENVIADO);
+      medir("consulta_enviada", { interes: lead.interes });
     } catch {
       clearTimeout(espera);
       say(FALLO);
+      medir("consulta_fallida");
     } finally {
       if (boton) {
         boton.disabled = false;

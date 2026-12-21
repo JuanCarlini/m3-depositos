@@ -264,11 +264,7 @@ main > section#servicios { min-height: 0; }
 /* ---------------------------------------------------------------- contacto */
 .consulta__address { font: 400 var(--t-lead)/1.2 var(--font-display); font-style: normal; text-transform: uppercase; margin: var(--s-6) 0 var(--s-3); }
 .consulta__info > p { margin: var(--s-3) 0 0; }
-.croquis { display: block; width: 100%; height: auto; margin-top: var(--s-5); background: var(--surface); }
-.croquis__calle { fill: none; stroke: var(--p-ink); stroke-opacity: .14; stroke-width: 34; }
-.croquis__nombre { font: 500 12px var(--font-display); fill: var(--muted); letter-spacing: .02em; }
-.croquis__lote { fill: var(--accent); }
-.croquis__lote-txt { font: 500 13px var(--font-display); fill: var(--accent-ink); }
+.mapa { display: block; width: 100%; aspect-ratio: 4 / 3; margin-top: var(--s-5); border: 0; background: var(--surface); }
 .consulta__formcol {
   --bg: var(--p-accent); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
   --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
