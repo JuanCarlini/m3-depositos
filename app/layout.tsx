@@ -23,6 +23,7 @@ const descripcion =
   "11.600 m² de naves en 15 unidades de 200 a 1.300 m², locales comerciales y oficinas en Wilde y Mendoza, Fisherton, Rosario.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://m3depositos.com.ar"),
   title: titulo,
   description: descripcion,
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     "site-kind": "other",
     "page-type": "product",
   },
-  // canonical: pendiente hasta tener el dominio definitivo.
+  alternates: { canonical: "./" }, // cada página apunta a su propia dirección
 };
 
 export const viewport: Viewport = {
